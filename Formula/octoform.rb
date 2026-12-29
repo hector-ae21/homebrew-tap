@@ -1,28 +1,28 @@
 class Octoform < Formula
   desc "Declarative plan/apply governance for GitHub repositories"
   homepage "https://hector-ae21.github.io/octoform-docs/"
-  version "1.5.0"
+  version "1.5.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/hector-ae21/octoform/releases/download/v1.5.0/octoform-1.5.0-macos-arm64.tar.gz"
-      sha256 "4852f0a1bcb352fe4f6120e917a2748f63d1ceb371ade4153d0b6c25a9112470"
+      url "https://github.com/hector-ae21/octoform/releases/download/v1.5.1/octoform-1.5.1-macos-arm64.tar.gz"
+      sha256 "4fe32044ebb2ff49aed8e5bc690d185c134c6feccf5fb1c6e6e337a8d31cc93a"
     end
     on_intel do
-      url "https://github.com/hector-ae21/octoform/releases/download/v1.5.0/octoform-1.5.0-macos-x64.tar.gz"
-      sha256 "cbfb9924473a4c2f0b6c639117fc88f0ac027693176242b7366b66dade331202"
+      url "https://github.com/hector-ae21/octoform/releases/download/v1.5.1/octoform-1.5.1-macos-x64.tar.gz"
+      sha256 "10faa14d3df6ff9f8815a0dca8384ffae101f369354497c44d7c13f9972cd5c1"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hector-ae21/octoform/releases/download/v1.5.0/octoform-1.5.0-linux-arm64.tar.gz"
-      sha256 "78ac9fcbb2e958dec14c34565897c059870f17e7ebad1df8d0a1450d016e36a8"
+      url "https://github.com/hector-ae21/octoform/releases/download/v1.5.1/octoform-1.5.1-linux-arm64.tar.gz"
+      sha256 "19dbc0951d6d10671635444a365b8c22702778182b40adaf5922480b9e7173fc"
     end
     on_intel do
-      url "https://github.com/hector-ae21/octoform/releases/download/v1.5.0/octoform-1.5.0-linux-x64.tar.gz"
-      sha256 "05ff62ba99b2c972779ee40f77fe511221f6e81363f6ed1320f680741cd96536"
+      url "https://github.com/hector-ae21/octoform/releases/download/v1.5.1/octoform-1.5.1-linux-x64.tar.gz"
+      sha256 "24bf7c6eccc08308efce8327c59783a34ee18b6eb967258ab4cf4fa64992fe3e"
     end
   end
 
