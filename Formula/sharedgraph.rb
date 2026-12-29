@@ -1,6 +1,6 @@
 class Sharedgraph < Formula
   desc "Share the code graph of a project through Git"
-  homepage "https://hector-ae21.github.io/ai_sharedgraph-docs/"
+  homepage "https://docs.harrechea.dev/sharedgraph/"
   version "1.3.0"
   license "Apache-2.0"
 
