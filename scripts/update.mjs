@@ -21,7 +21,7 @@ function selectArchives(name, version, published) {
 }
 
 function recipeVersion(recipe) {
-  const match = /\/releases\/download\/v(\d+\.\d+\.\d+)\//.exec(recipe);
+  const match = /^  version "(\d+\.\d+\.\d+)"\r?$/m.exec(recipe);
   if (!match) throw new Error('the existing formula has no readable version');
   return match[1];
 }
@@ -57,6 +57,7 @@ function render(tool, version, assets) {
     `class ${className(tool.name)} < Formula`,
     `  desc "${formulaDescription(tool.name, tool.description)}"`,
     `  homepage "${tool.homepage}"`,
+    `  version "${version}"`,
     `  license "${tool.license}"`,
     '',
     ...platform('macos', 'macos'),

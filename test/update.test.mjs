@@ -68,6 +68,22 @@ test('names the class and fits the description into the audit limit', () => {
   assert.throws(() => formulaDescription('a', 'x'.repeat(90)));
 });
 
+test('states the version in the formula', async (t) => {
+  const root = await workspace(t);
+  await run(root, fakeRelease({ version: '1.2.0', files: ARCHIVES('1.2.0') }));
+  assert.match(await readFile(join(root, RECIPE), 'utf8'), /^  version "1\.2\.0"$/m);
+});
+
+test('rewrites a formula of the same version with other content', async (t) => {
+  const root = await workspace(t);
+  const fetch = fakeRelease({ version: '1.2.0', files: ARCHIVES('1.2.0') });
+  await run(root, fetch);
+  const expected = await readFile(join(root, RECIPE), 'utf8');
+  await writeFile(join(root, RECIPE), expected.replace('  license "MIT"\n', ''));
+  assert.match((await run(root, fetch)).messages, /wrote 1\.2\.0/);
+  assert.equal(await readFile(join(root, RECIPE), 'utf8'), expected);
+});
+
 test('compares versions numerically', () => {
   assert.ok(compareVersions('1.10.0', '1.9.0') > 0);
   assert.equal(compareVersions('1.2.0', '1.2.0'), 0);
