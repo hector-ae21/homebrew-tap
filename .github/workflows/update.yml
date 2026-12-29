@@ -1,0 +1,105 @@
+name: Update recipes
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      base: ${{ steps.changes.outputs.base }}
+      names: ${{ steps.changes.outputs.names }}
+      patch: ${{ steps.changes.outputs.patch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node scripts/update.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Collect the changes
+        id: changes
+        run: |
+          git add --all
+          {
+            echo "base=$(git rev-parse HEAD)"
+            echo "names=$(git diff --cached --name-only -- Formula | sed 's|^Formula/||; s|\.rb$||' | tr '\n' ' ')"
+            echo "patch=$(git diff --cached --binary | base64 -w0)"
+          } >> "$GITHUB_OUTPUT"
+
+  test:
+    name: Test on ${{ matrix.os }}
+    needs: update
+    if: needs.update.outputs.names != ''
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.update.outputs.base }}
+          persist-credentials: false
+      - name: Install and test the changed formulae
+        env:
+          NAMES: ${{ needs.update.outputs.names }}
+          PATCH: ${{ needs.update.outputs.patch }}
+        run: |
+          echo "$PATCH" | base64 -d | git apply
+          if ! command -v brew > /dev/null; then eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"; fi
+          export HOMEBREW_NO_AUTO_UPDATE=1
+          brew tap-new --no-git local/test
+          brew trust local/test
+          cp Formula/*.rb "$(brew --repository local/test)/Formula/"
+          for name in $NAMES; do
+            brew install "local/test/$name"
+            brew test "local/test/$name"
+          done
+
+  commit:
+    name: Commit
+    needs: [update, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.update.outputs.base }}
+      - name: Commit the tested recipes
+        env:
+          NAMES: ${{ needs.update.outputs.names }}
+          PATCH: ${{ needs.update.outputs.patch }}
+        run: |
+          echo "$PATCH" | base64 -d | git apply
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          read -ra names <<< "$NAMES"
+          for name in "${names[@]}"; do
+            git add "Formula/$name.rb"
+            if [ "$name" = "${names[-1]}" ]; then git add README.md; fi
+            version=$(sed -nE 's,.*/releases/download/v([0-9.]+)/.*,\1,p' "Formula/$name.rb" | head -n 1)
+            git commit -m "chore: update $name to $version"
+          done
+          git push origin HEAD:main

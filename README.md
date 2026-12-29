@@ -11,7 +11,13 @@ brew install hector-ae21/tap/<formula>
 
 ## Formulae
 
-The formulae live in `Formula/`. None is published yet.
+The formulae live in `Formula/`.
+
+<!-- recipes:start -->
+
+None is published yet.
+
+<!-- recipes:end -->
 
 ## License
 
