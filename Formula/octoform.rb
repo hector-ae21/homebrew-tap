@@ -1,6 +1,6 @@
 class Octoform < Formula
   desc "Declarative plan/apply governance for GitHub repositories"
-  homepage "https://hector-ae21.github.io/octoform-docs/"
+  homepage "https://docs.harrechea.dev/octoform/"
   version "1.6.0"
   license "MIT"
 
