@@ -1,6 +1,7 @@
 class Kitsuform < Formula
   desc "Declarative plan/apply governance for GitLab"
   homepage "https://hector-ae21.github.io/kitsuform-docs/"
+  version "1.2.0"
   license "MIT"
 
   on_macos do

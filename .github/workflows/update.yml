@@ -74,6 +74,12 @@ jobs:
           for name in $NAMES; do
             brew install "local/test/$name"
             brew test "local/test/$name"
+            expected=$(sed -nE 's,.*/releases/download/v([0-9.]+)/.*,\1,p' "Formula/$name.rb" | head -n 1)
+            recorded=$(brew list --versions "$name")
+            if [ "$recorded" != "$name $expected" ]; then
+              echo "::error::Homebrew records '$recorded', expected '$name $expected'"
+              exit 1
+            fi
           done
 
   commit:

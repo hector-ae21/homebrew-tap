@@ -26,16 +26,20 @@ jobs:
       - run: node --test test/*.test.mjs
 
   recipes:
-    name: Audit formulae
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    name: Formulae on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Audit and style the formulae
+      - name: Audit, style, install and test the formulae
         run: |
           shopt -s nullglob
           formulae=(Formula/*.rb)
@@ -45,10 +49,23 @@ jobs:
           brew tap-new --no-git local/test
           brew trust local/test
           cp Formula/*.rb "$(brew --repository local/test)/Formula/"
+          # The "version" audit calls the stated version redundant with the URL, but Homebrew
+          # releases that do not state it read "64" from the "-linux-x64" archive name.
           for formula in "${formulae[@]}"; do
-            brew audit --strict --formula "local/test/$(basename "$formula" .rb)"
+            brew audit --strict --except=version --formula "local/test/$(basename "$formula" .rb)"
           done
           brew style "$(brew --repository local/test)/Formula"
+          for formula in "${formulae[@]}"; do
+            name=$(basename "$formula" .rb)
+            brew install "local/test/$name"
+            brew test "local/test/$name"
+            expected=$(sed -nE 's,.*/releases/download/v([0-9.]+)/.*,\1,p' "$formula" | head -n 1)
+            recorded=$(brew list --versions "$name")
+            if [ "$recorded" != "$name $expected" ]; then
+              echo "::error::Homebrew records '$recorded', expected '$name $expected'"
+              exit 1
+            fi
+          done
 
   complete:
     name: CI complete
