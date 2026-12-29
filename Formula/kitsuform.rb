@@ -1,28 +1,28 @@
 class Kitsuform < Formula
   desc "Declarative plan/apply governance for GitLab"
   homepage "https://hector-ae21.github.io/kitsuform-docs/"
-  version "1.2.0"
+  version "1.2.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/hector-ae21/kitsuform/releases/download/v1.2.0/kitsuform-1.2.0-macos-arm64.tar.gz"
-      sha256 "65b2bbe9120b0df000ba5f2879745e812744328f1822f7b35b7402e101fd4cd3"
+      url "https://github.com/hector-ae21/kitsuform/releases/download/v1.2.1/kitsuform-1.2.1-macos-arm64.tar.gz"
+      sha256 "13ace8d154472be6ac391787ae11f62eba19f9828b4b333b19151d5ca134d048"
     end
     on_intel do
-      url "https://github.com/hector-ae21/kitsuform/releases/download/v1.2.0/kitsuform-1.2.0-macos-x64.tar.gz"
-      sha256 "acef491900b2c5006bb7c5d876c6a004ab1d74fd8f95fe641d376941a6177204"
+      url "https://github.com/hector-ae21/kitsuform/releases/download/v1.2.1/kitsuform-1.2.1-macos-x64.tar.gz"
+      sha256 "c73ca8653c154ea9e8306cd6dff4854d91a764bffb04128da69e5596fbead214"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hector-ae21/kitsuform/releases/download/v1.2.0/kitsuform-1.2.0-linux-arm64.tar.gz"
-      sha256 "cb6252d79d771a0fe63fee46855742dd73b453983ea90432e7727f125eefb927"
+      url "https://github.com/hector-ae21/kitsuform/releases/download/v1.2.1/kitsuform-1.2.1-linux-arm64.tar.gz"
+      sha256 "d6baf20a07d2a22a62f51ca722054501a6470fd91ec6715c81f1edaa863e6853"
     end
     on_intel do
-      url "https://github.com/hector-ae21/kitsuform/releases/download/v1.2.0/kitsuform-1.2.0-linux-x64.tar.gz"
-      sha256 "e051acfa8dd205f13fb2429e858d512938d8d69163e6b48a75db98c3b88f1d84"
+      url "https://github.com/hector-ae21/kitsuform/releases/download/v1.2.1/kitsuform-1.2.1-linux-x64.tar.gz"
+      sha256 "7938881f4f4015b3c37f2975c5e24eb522905a864b71dd2bbe126b98cd8d5447"
     end
   end
 
